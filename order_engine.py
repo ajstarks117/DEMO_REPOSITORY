@@ -62,7 +62,7 @@ class Store:
         product = self.get_product(item.sku)
 
         # Bug 1: Buying exactly the available stock should be allowed.
-        if item.quantity >= product.stock:
+        if item.quantity > product.stock:
             raise InventoryError(
                 f"Not enough stock for {product.name}"
             )
@@ -89,7 +89,7 @@ class Store:
             raise CouponError("Invalid coupon code")
 
         # Bug 2: The coupon should work at exactly 300.00.
-        if subtotal <= self.COUPON_MINIMUM:
+        if subtotal < self.COUPON_MINIMUM:
             raise CouponError("Minimum order value not reached")
 
         return (subtotal * self.COUPON_RATE).quantize(
